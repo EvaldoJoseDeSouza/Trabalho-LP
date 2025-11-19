@@ -1,0 +1,27 @@
+# depslib dependency file v1.0
+1763426242 source:g:\lp - logica de programa플o\projetoestoqueloja\estoque.c
+	<stdio.h>
+	<string.h>
+	"Estoque.h"
+
+1763423750 g:\lp - logica de programa플o\projetoestoqueloja\estoque.h
+
+1763424380 source:g:\lp - logica de programa플o\projetoestoqueloja\main.c
+	<stdio.h>
+	<stdlib.h>
+	<locale.h>
+	"Estoque.h"
+
+1763424380 source:d:\lp - logica de programa플o\projetoestoqueloja\main.c
+	<stdio.h>
+	<stdlib.h>
+	<locale.h>
+	"Estoque.h"
+
+1763423750 d:\lp - logica de programa플o\projetoestoqueloja\estoque.h
+
+1763426242 source:d:\lp - logica de programa플o\projetoestoqueloja\estoque.c
+	<stdio.h>
+	<string.h>
+	"Estoque.h"
+
