@@ -1,10 +1,43 @@
 #include <stdio.h>
 #include <string.h>
-
+#include <stdlib.h>
+#include <locale.h>
 #include "Estoque.h"
 
-void cadastrar_produto(Produto estoque[], int total_produtos) {
-    if (total_produtos >= MAX_PRODUTOS) {
+
+
+int ler_inteiro() {
+
+    int valor;
+    while (scanf("%d", &valor) != 1) {
+        printf("Entrada Invalida! Digite um número inteiro: ");
+        while (getchar() != '\n');
+    }
+    return valor;
+}
+
+float ler_float() {
+    float valor;
+    while (scanf("%f", &valor) !=1) {
+            printf("Entrada Inválida! Digite um número válido: ");
+            while(getchar() != '\n');
+    }
+    return valor;
+}
+
+int codigo_existe(Produto estoque[], int total_produtos, int codigo) {
+    for (int i = 0; i < total_produtos; i++){
+            if (estoque[i].codigo == codigo){
+                return 1;
+            }
+
+
+    }
+    return 0;
+}
+
+void cadastrar_produto(Produto estoque[], int *total_produtos) {
+    if (*total_produtos >= MAX_PRODUTOS) {
         printf("Estoque cheio!\n");
         return;
     }
@@ -12,15 +45,19 @@ void cadastrar_produto(Produto estoque[], int total_produtos) {
     Produto p;
     printf("Código: ");
     scanf("%d", &p.codigo);
+
     printf("Nome: ");
     scanf(" %[^\n]", p.nome);
+
     printf("Quantidade: ");
     scanf("%d", &p.quantidade);
+
     printf("Preço: ");
     scanf("%f", &p.preco);
 
-    estoque[total_produtos] = p;
-    (total_produtos)++;
+    estoque[*total_produtos] = p;
+    (*total_produtos)++;
+
     printf("Produto cadastrado com sucesso!\n");
 }
 
@@ -46,8 +83,31 @@ void atualizar_estoque(Produto estoque[], int total_produtos) {
             return;
         }
     }
+
     printf("Produto não encontrado.\n");
 }
+
+void remover_produto(Produto estoque [], int *total_produtos) {
+    int codigo;
+    printf("Digite o código do produto para remover: ");
+    codigo = ler_inteiro();
+
+    for (int i = 0; i < *total_produtos; i++)  {
+        if (estoque[i].codigo == codigo) {
+            for (int j = i; j < *total_produtos - 1; j++) {
+                estoque[j] = estoque[j + 1];
+            }
+            (*total_produtos)--;
+            printf("Produto removido com sucesso!\n");
+
+        }
+
+    }
+     printf("Produto não encontrado.\n");
+}
+
+
+
 
 void salvar_estoque(Produto estoque[], int total_produtos) {
     FILE *f = fopen("estoque.txt", "w");
@@ -61,13 +121,11 @@ void salvar_estoque(Produto estoque[], int total_produtos) {
                 estoque[i].codigo, estoque[i].nome, estoque[i].quantidade, estoque[i].preco);
     }
 
-    fclose(f);/* é uma função usada para fechar um arquivo que
-                foi previamente aberto com fopen().*/
+    fclose(f);
     printf("Estoque salvo com sucesso!\n");
 }
 
-/*persistência de dados estoque.c*/
-void carregar_estoque(Produto estoque[], int total_produtos) {
+void carregar_estoque(Produto estoque[], int *total_produtos) {
     FILE *f = fopen("estoque.txt", "r");
     if (!f) {
         printf("Arquivo de estoque não encontrado. Criando novo...\n");
@@ -76,8 +134,8 @@ void carregar_estoque(Produto estoque[], int total_produtos) {
 
     Produto p;
     while (fscanf(f, "%d;%[^;];%d;%f\n", &p.codigo, p.nome, &p.quantidade, &p.preco) == 4) {
-        estoque[total_produtos] = p;
-        (total_produtos)++;
+        estoque[*total_produtos] = p;
+        (*total_produtos)++;
     }
 
     fclose(f);
